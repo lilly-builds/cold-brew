@@ -13,6 +13,13 @@ node_modules/
 # Your own brand docs / customer lists dropped in onboarding — personal, never publish
 data/uploads/
 
+# Your REAL lead list + opt-out list — these fill with actual prospects' emails as you
+# run, so they NEVER get committed (that's other people's contact data). The *shape*
+# ships publicly in data/leads.example.json + data/suppressed.example.json. For 24/7
+# state in your OWN private fork, the runner force-adds leads.json (see the workflow).
+data/leads.json
+data/suppressed.json
+
 # Anything you mark private
 *-private.*
 /private/

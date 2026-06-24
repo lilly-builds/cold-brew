@@ -8,7 +8,7 @@ import express from 'express';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, chmodSync } from 'node:fs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..'); // repo root
@@ -54,7 +54,11 @@ function upsertEnv(updates) {
     if (idx >= 0) lines[idx] = line;
     else lines.push(line);
   }
-  writeFileSync(p, lines.join('\n') + '\n', 'utf8');
+  // .env holds your API keys + Gmail app password — write it owner-read/write only
+  // (0600), not the default world-readable 0644. `mode` applies on create; the chmod
+  // also tightens an existing file. (chmod is a no-op on Windows — hence the catch.)
+  writeFileSync(p, lines.join('\n') + '\n', { encoding: 'utf8', mode: 0o600 });
+  try { chmodSync(p, 0o600); } catch { /* non-POSIX filesystem — best effort */ }
 }
 
 // --- read API: the UI asks "what's my real state?" ---

@@ -53,8 +53,11 @@ through pasting your keys, tuning your voice, and going live — no JSON, no ter
 | `APIFY_API_KEY` | finding the leads | console.apify.com |
 | `GMAIL_ADDRESS` + `GMAIL_APP_PASSWORD` | sending | a Gmail [app password](https://myaccount.google.com/apppasswords) |
 
-Keys live in `.env` (gitignored, never committed). Your business + lead list live in
-`config.json` + `data/leads.json` — **secrets hide, data rides.**
+Keys live in `.env` (gitignored, never committed). Your business lives in `config.json` (ships
+as the Brightleaf demo — replace it with yours). Your **lead list** (`data/leads.json`) is
+gitignored too — it fills with real prospects' email addresses as you run, so it stays on your
+machine and never gets pushed. The *shape* of a lead is documented in `data/leads.example.json`.
+**Secrets hide, data rides — but other people's contact data stays home.**
 
 ---
 
@@ -82,9 +85,11 @@ Keys live in `.env` (gitignored, never committed). Your business + lead list liv
 
 ## Going 24/7
 
-Push to a **private** GitHub repo, add your 4 keys as Actions secrets, enable Actions. The
-included workflow (`.github/workflows/cold-brew.yml`) runs your brew on a schedule and commits
-your updated lead list back — free on the GitHub Actions free tier.
+Fork into a **private** GitHub repo, add your 4 keys as Actions secrets, enable Actions. The
+included workflow (`.github/workflows/cold-brew.yml`) runs your brew on a schedule and persists
+your updated lead list back — free on the GitHub Actions free tier. (Because `data/leads.json`
+is gitignored to keep real prospect emails out of any public copy, the workflow *force-adds* it
+so state still persists in your private fork. Keep that fork private — it holds real emails.)
 
 ---
 

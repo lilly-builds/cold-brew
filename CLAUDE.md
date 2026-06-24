@@ -29,6 +29,9 @@ user never touches a file or the terminal.
 - `store.ts` — `data/leads.json` is the whole "database" (a flat file). Dedups by id + email.
   `loadSuppressed()` reads `data/suppressed.json` (emails/domains to never contact) so `run.ts`
   can honor opt-outs (`skipped_suppressed`). Ships as `data/suppressed.example.json`.
+  **Both `data/leads.json` and `data/suppressed.json` are gitignored** (they hold real prospect
+  emails); the committed `*.example.json` files document the shape. The 24/7 workflow force-adds
+  `leads.json` to persist state in a private fork — never make that fork public.
 - `config.ts` — loads + zod-validates `.env` (secrets) and `config.json` (the business).
 - `preview.ts` — a DRY-run preview for the UI's "taste test" (never sends).
 - `retry.ts` — retry-with-backoff for flaky network/API calls.

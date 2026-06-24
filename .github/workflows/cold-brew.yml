@@ -62,13 +62,16 @@ jobs:
         run: |
           git config user.name "cold-brew-bot"
           git config user.email "actions@github.com"
-          if [ -n "$(git status --porcelain data/leads.json)" ]; then
-            git add data/leads.json
+          # leads.json is gitignored so real prospect data never leaks into a public
+          # template — but in YOUR private fork we DO want to persist state across runs,
+          # so force-add it here.
+          git add -f data/leads.json
+          if git diff --cached --quiet; then
+            echo "No changes to leads.json — nothing to commit."
+          else
             git commit -m "chore: cold brew run — update leads [skip ci]"
             # Replay our commit on top of anything pushed since checkout (a local
             # commit or another run) so the push doesn't collide on leads.json.
             git pull --rebase --autostash
             git push
-          else
-            echo "No changes to leads.json — nothing to commit."
           fi

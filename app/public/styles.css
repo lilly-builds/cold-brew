@@ -1,0 +1,9 @@
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:'Space Grotesk',sans-serif;}
+  .oa-scroll::-webkit-scrollbar{width:10px;height:10px;}
+  .oa-scroll::-webkit-scrollbar-thumb{background:#141414;border-radius:999px;border:2px solid #FBF3DE;}
+  .oa-scroll{scrollbar-width:thin;scrollbar-color:#141414 transparent;}
+  @keyframes oaPop{0%{transform:scale(.85);opacity:0;}60%{transform:scale(1.05);}100%{transform:scale(1);opacity:1;}}
+  @keyframes oaFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg));}50%{transform:translateY(-9px) rotate(var(--r,0deg));}}
+  @keyframes oaBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}

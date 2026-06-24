@@ -1,0 +1,36 @@
+[
+  {
+    "_comment": "Sample businesses for dry-run only. Fictional — every domain is .example.com. Live runs ignore this file and use Apify.",
+    "placeId": "demo-lumen-aesthetics",
+    "title": "Lumen Aesthetics",
+    "categoryName": "Medical spa",
+    "city": "Scottsdale",
+    "state": "AZ",
+    "website": "https://lumen.example.com",
+    "email": "hello@lumen.example.com",
+    "totalScore": 4.9,
+    "reviewsCount": 312
+  },
+  {
+    "placeId": "demo-glowbar-medspa",
+    "title": "Glow Bar MedSpa",
+    "categoryName": "Medical spa",
+    "city": "Austin",
+    "state": "TX",
+    "website": "https://glowbar.example.com",
+    "email": "front@glowbar.example.com",
+    "totalScore": 4.7,
+    "reviewsCount": 188
+  },
+  {
+    "placeId": "demo-marigold-skin",
+    "title": "Marigold Skin & Laser",
+    "categoryName": "Skin care clinic",
+    "city": "Tampa",
+    "state": "FL",
+    "website": "https://marigold.example.com",
+    "email": null,
+    "totalScore": 4.8,
+    "reviewsCount": 97
+  }
+]

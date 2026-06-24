@@ -1,0 +1,75 @@
+{
+  "_comment": "This is YOUR business, filled in once. The setup wizard (and Settings screen) write this for you. It ships with a fictional demo (Brightleaf) so `npm run dry-run` works the moment you clone. Replace it with your own.",
+  "sender": {
+    "name": "Jordan",
+    "role": "founder",
+    "company": "Brightleaf",
+    "from_email": "jordan@brightleaf.example.com",
+    "what_you_do": "we recover the revenue independent clinics lose to missed and after-hours calls",
+    "core_outcome": "more booked appointments without hiring or working more nights",
+    "cta": "reply \"audit\" and I'll show you where it's slipping",
+    "signature": "— Jordan\nFounder, Brightleaf",
+    "physical_address": "Brightleaf · 123 Market St, Asheville, NC 28801",
+    "unsubscribe_line": "Not a fit? Reply STOP and you won't hear from me again."
+  },
+  "customer": "independent clinic owners",
+  "voice": {
+    "description": "Warm, direct, peer-to-peer — like a founder who figured something out, not a salesperson. Plain words, no jargon, no hype. Emotionally intelligent: you understand what's actually keeping them up at night. Optimistic but grounded.",
+    "words_we_use": [
+      "patients, not customers",
+      "practice, not business"
+    ],
+    "avoid_words": [
+      "amazing",
+      "game-changing",
+      "revolutionary",
+      "best-in-class",
+      "synergy"
+    ],
+    "opener_length": "short",
+    "guidance": ""
+  },
+  "find": {
+    "apify": {
+      "actor_id": "lukaskrivka/google-maps-with-contact-details",
+      "input": {
+        "searchStringsArray": [
+          "med spa"
+        ],
+        "locationQuery": "Scottsdale, AZ",
+        "maxCrawledPlacesPerSearch": 10,
+        "language": "en",
+        "skipClosedPlaces": true
+      }
+    },
+    "max_leads_per_run": 10
+  },
+  "sending": {
+    "daily_cap": 10,
+    "warmup": {
+      "start": 5,
+      "step": 5,
+      "max": 50
+    },
+    "warmup_enabled": true
+  },
+  "default_segment": "med_spa",
+  "segments": {
+    "med_spa": {
+      "name": "Medical Spa",
+      "match": [
+        "med spa",
+        "medical spa",
+        "aesthetic",
+        "botox",
+        "laser",
+        "skin care clinic",
+        "skin clinic"
+      ],
+      "hook_guidance": "Lead with their signature treatment, their Google rating, or their review count — prove you looked at THEIR practice. Use the word 'patients', never 'customers'; they're medical providers. The pain that lands hardest: a trained clinician trapped doing operations while high-ticket calls ($300-2,000 each) roll to voicemail. Emphasize capturing every missed and after-hours inquiry — the revenue-leak angle, not 'we answer your phone'. Frame the dream as freedom and growth, not more hours in the treatment room.",
+      "subject_template": "a quick thought on {{business_name}}",
+      "body_template": "{{opener}}\n\nHere's the thing I notice with practices like yours: you trained for the clinical work, but the high-value calls that come in while you're with a patient quietly roll to voicemail — and at several hundred dollars a visit, that adds up fast.\n\nWe make sure every one of those gets caught, so the revenue stops leaking and you're not the one chasing it. If you've ever wished the practice grew without you working more nights, just reply \"audit\" and I'll show you exactly where it's slipping.\n\n{{signature}}\n\n{{physical_address}}\n{{unsubscribe_line}}"
+    }
+  },
+  "paused": false
+}

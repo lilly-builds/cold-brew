@@ -1,0 +1,18 @@
+# Secrets hide, data rides.
+# Never commit secrets. The .env file holds your keys — it stays local.
+.env
+.env.*
+
+# Dependencies + build noise
+node_modules/
+*.log
+
+# OS / editor cruft
+.DS_Store
+
+# Your own brand docs / customer lists dropped in onboarding — personal, never publish
+data/uploads/
+
+# Anything you mark private
+*-private.*
+/private/

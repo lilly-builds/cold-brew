@@ -1,0 +1,74 @@
+# ─────────────────────────────────────────────────────────────────────
+#  COLD BREW — your daily run, on autopilot. ☕
+#
+#  This is the coffee-maker's morning timer: GitHub runs your outreach on a
+#  schedule, in the cloud, for free — so you wake up to a fresh batch sent.
+#
+#  Setup is done for you by the setup wizard. Under the hood it just needs:
+#    • Actions enabled on your repo (the wizard flips this on)
+#    • 4 secrets saved in Settings → Secrets and variables → Actions:
+#        ANTHROPIC_API_KEY, APIFY_API_KEY, GMAIL_ADDRESS, GMAIL_APP_PASSWORD
+#
+#  Change the brew time below. Want to test the timer without sending?
+#  Add a repository VARIABLE named DRY_RUN set to "true".
+# ─────────────────────────────────────────────────────────────────────
+
+name: Cold Brew — daily run
+
+on:
+  schedule:
+    # Minute Hour Day Month Weekday  — times are UTC.
+    # Default: 13:00 UTC, Mon–Fri (~8–9am US Eastern). Change the "13" to reschedule.
+    - cron: "0 13 * * 1-5"
+  # Lets you brew on demand from the Actions tab (the "Run workflow" button).
+  workflow_dispatch:
+
+# Allow the run to commit the updated leads.json back to the repo.
+permissions:
+  contents: write
+
+# Never let two brews run at once.
+concurrency:
+  group: cold-brew
+  cancel-in-progress: false
+
+jobs:
+  brew:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get your repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install
+        run: npm ci
+
+      - name: Run Cold Brew
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APIFY_API_KEY: ${{ secrets.APIFY_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # Live by default. Set a repo variable DRY_RUN=true to test the timer safely.
+          DRY_RUN: ${{ vars.DRY_RUN || 'false' }}
+        run: npm start
+
+      - name: Remember who we reached (commit state back)
+        run: |
+          git config user.name "cold-brew-bot"
+          git config user.email "actions@github.com"
+          if [ -n "$(git status --porcelain data/leads.json)" ]; then
+            git add data/leads.json
+            git commit -m "chore: cold brew run — update leads [skip ci]"
+            # Replay our commit on top of anything pushed since checkout (a local
+            # commit or another run) so the push doesn't collide on leads.json.
+            git pull --rebase --autostash
+            git push
+          else
+            echo "No changes to leads.json — nothing to commit."
+          fi

@@ -1,0 +1,5 @@
+[
+  "// Copy this file to data/suppressed.json to honor opt-outs. List one email OR whole domain per line — anyone here is never written to or sent to again. Suppressing a domain blocks everyone at it. Lines starting with // are ignored.",
+  "// jane@example-clinic.com",
+  "// annoyed-company.com"
+]
